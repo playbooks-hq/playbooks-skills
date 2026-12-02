@@ -19,4 +19,4 @@ Chat remix requires the destination key’s `chats.run` permission. Reading the 
 
 Ask what the developer wants to build and which Workspace will receive it. Compare kind, publisher, version, included resources, permissions and remaining setup. Search public Collections with the discovery listing tool `playbooks_collections` to find collections matching the request. Saving a listing for later or organizing a Workspace Collection belongs in the selected Workspace’s Library in the app. Remix only when the developer asks for an independent resource.
 
-For a publishing request, start from the owning Chat, Agent, Project, Workflow or Workspace. Follow [source review and publication](references/marketplace-publication.md).
+For a publishing request, start from the owning Chat, Agent, Project, or Workspace. Follow [source review and publication](references/marketplace-publication.md).

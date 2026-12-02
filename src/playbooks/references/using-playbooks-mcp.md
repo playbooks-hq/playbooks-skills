@@ -2,7 +2,7 @@
 
 Install the Playbooks CLI with `npm install --global @playbooks/cli@^1.1.0` on Node.js 22.12 or newer. The skills installer requires Node.js 22.20 or newer. Authenticate outside the conversation with `playbooks login`, complete browser sign-in, and run `playbooks status`. Register the stdio server with `playbooks mcp install codex` (or `claude`, `cursor`, `vscode`). Keep tokens in CLI configuration or a secret manager.
 
-For Workflow and Artifact tools in Codex, use this argument list in the existing `[mcp_servers.playbooks]` entry in `~/.codex/config.toml`, then reconnect:
+For Artifact tools in Codex, use this argument list in the existing `[mcp_servers.playbooks]` entry in `~/.codex/config.toml`, then reconnect:
 
 ```toml
 args = ["-y", "@playbooks/mcp@^1.1.0", "--toolsets", "core,operator,discovery,workspace,project"]

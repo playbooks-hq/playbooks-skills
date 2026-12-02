@@ -12,7 +12,6 @@ Use Playbooks from an MCP-enabled editor. Install the skill for your task or ins
 | `playbooks-sites` | Inspect production Sites, review and deploy revisions, and recover retained releases. |
 | `playbooks-marketplace` | Browse public listings and Collections, compare versions, and remix a Template. |
 | `playbooks-extensions` | Discover Files, Designs, Skills, Connectors and MCP servers and verify resource assignments. |
-| `playbooks-workflows` | Inspect, create, and revise Workflow drafts, then open the app to run or activate them. |
 | `playbooks-artifacts` | Locate, prepare, and export exact saved Artifact checkpoints. |
 
 Marketplace replaces the previous `playbooks-templates` install. Install `playbooks-marketplace` for discovery and remix, and use the source resource’s skill for publication.
@@ -32,18 +31,18 @@ playbooks mcp install codex
 
 Complete browser sign-in and return to the terminal. For Claude Code, use `playbooks mcp install claude`.
 
-To use Workflows and Artifacts in Codex, set the `args` line in the existing `[mcp_servers.playbooks]` section of `~/.codex/config.toml` to:
+To use Artifact tools in Codex, set the `args` line in the existing `[mcp_servers.playbooks]` section of `~/.codex/config.toml` to:
 
 ```toml
 args = ["-y", "@playbooks/mcp@^1.1.0", "--toolsets", "core,operator,discovery,workspace,project"]
 ```
 
-Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Workflow drafts and Chat Artifacts. Project Artifacts require `project`, and Agent Artifacts use `core`.
+Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Chat Artifacts. Project Artifacts require `project`, and Agent Artifacts use `core`.
 
-Run one of the following commands from the project where you want the skills installed. Replace `playbooks-workflows` with any name in the table, or use `--agent claude-code` for Claude Code.
+Run one of the following commands from the project where you want the skills installed. Replace `playbooks-artifacts` with any name in the table, or use `--agent claude-code` for Claude Code.
 
 ```sh
-npx skills add playbooks-hq/playbooks-skills --skill playbooks-workflows --agent codex --copy --yes
+npx skills add playbooks-hq/playbooks-skills --skill playbooks-artifacts --agent codex --copy --yes
 npx skills add playbooks-hq/playbooks-skills --skill '*' --agent codex --copy --yes
 ```
 

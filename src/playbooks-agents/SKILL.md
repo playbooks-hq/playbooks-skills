@@ -3,7 +3,7 @@ name: playbooks-agents
 description: Configure and operate reusable Playbooks Workspace Agents. Use to inspect Agent permissions and assigned resources, connect a calling application, continue an Agent conversation, or follow an Agent execution and its results. Use for spending questions and publishing this resource to the Marketplace.
 ---
 
-A Workspace Agent is a programmable worker with its own configuration, conversations, grants, and attributable usage. For a temporary helper inside one conversation, use that conversation’s Sub-agent tools.
+A Workspace Agent has its own configuration, conversations, grants, and attributable usage. Inspect retained Workers and their assignments from the conversation that owns them. The `workspace` toolset exposes `playbooks_worker_list` and assignment inspection and cancellation. The owning Operator delegates work to a Worker.
 
 If Playbooks MCP is unavailable, install the CLI with `npm install --global @playbooks/cli@^1.1.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
 
@@ -11,7 +11,7 @@ If Playbooks MCP is unavailable, install the CLI with `npm install --global @pla
 
 Resolve the owning Workspace with `playbooks_workspace_list` and use its returned `uuid` as `workspace`. List Agents with `playbooks_agents`, resolve ambiguous names, and read the selected record with `playbooks_agent`. Carry its returned identifier as `agent`. The default `core` toolset covers discovery, configuration, invocation, schedules, and execution inspection. Conversations, grants, credential metadata, and budget inspection require the optional `workspace` toolset. Check the enabled input schemas with `playbooks_help`.
 
-Creating an Agent with a developer key requires all eight managed Agent permissions in the target Workspace, including credentials, budgets, and lifecycle. For a new worker, use `playbooks_agent_create` with its purpose, configuration, and a stable idempotency key. For an edit, read the current configuration, submit the requested change with its revision through `playbooks_agent_update`, and verify the saved record. Associating an Agent with a Project or Site organizes the worker. Review runtime access and application grants separately before claiming the application can invoke it.
+Creating an Agent with a developer key requires all eight managed Agent permissions in the target Workspace, including credentials, budgets, and lifecycle. To create an Agent, use `playbooks_agent_create` with its purpose, configuration, and a stable idempotency key. For an edit, read the current configuration, submit the requested change with its revision through `playbooks_agent_update`, and verify the saved record. Associating an Agent with a Project or Site organizes the Agent. Review runtime access and application grants separately before claiming the application can invoke it.
 
 ## Inspect access in both directions
 
