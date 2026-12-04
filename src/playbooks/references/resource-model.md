@@ -2,7 +2,7 @@
 
 A Workspace owns shared configuration, funding, and membership. A direct invitation can grant access to a particular resource. Resolve the scope before changing access.
 
-Use a Chat for durable conversational work. Use an Agent for a programmable worker with its own instructions, granted resources, and conversations. Use a Project for authored software with source, a working preview, and an explicit release path to a Site.
+Use a Chat for durable conversational work. Use a Project for authored software with source, a working preview, and an explicit release path to a Site. Author managed Agents within a Project and exercise their definitions in scoped builder conversations. A Site runs the Agent revisions selected by its active release.
 
 A Schedule starts authorized work at a particular time. Use an Artifact when someone needs to retain, inspect, or reuse a versioned HTML experience. A supplied Source, working file, retained Artifact, and running Site have different lifecycles.
 

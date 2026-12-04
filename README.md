@@ -7,7 +7,7 @@ Use Playbooks from an MCP-enabled editor. Install the skill for your task or ins
 | `playbooks` | Connect to Playbooks and find authorized Workspaces and resources. |
 | `playbooks-workspaces` | Manage membership and sharing, inspect Workspace settings and connections, and review usage and budget. |
 | `playbooks-chats` | Review Chat history, work with supplied files, and follow Operator requests to their results. |
-| `playbooks-agents` | Configure reusable Agents, review caller and resource grants, and follow executions. |
+| `playbooks-agents` | Author managed Agents in Projects, inspect Site releases, and integrate authenticated applications. |
 | `playbooks-projects` | Inspect a Project and work with its Operator. |
 | `playbooks-sites` | Inspect production Sites, review and deploy revisions, and recover retained releases. |
 | `playbooks-marketplace` | Browse public listings and Collections, compare versions, and remix a Template. |
@@ -37,7 +37,7 @@ To use Artifact tools in Codex, set the `args` line in the existing `[mcp_server
 args = ["-y", "@playbooks/mcp@^1.1.0", "--toolsets", "core,operator,discovery,workspace,project"]
 ```
 
-Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Chat Artifacts. Project Artifacts require `project`, and Agent Artifacts use `core`.
+Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Chat Artifacts. Project Artifacts require `project`.
 
 Run one of the following commands from the project where you want the skills installed. Replace `playbooks-artifacts` with any name in the table, or use `--agent claude-code` for Claude Code.
 

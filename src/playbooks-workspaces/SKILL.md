@@ -11,7 +11,7 @@ Use `playbooks_help` to inspect the connected server’s toolsets and input sche
 
 ## Membership and access
 
-Use `playbooks_workspace_members` for membership and `playbooks_workspace_invitations` for pending invitations. Follow pagination before reporting a complete inventory. For access to one Chat, Agent, or Project, inspect that resource’s visibility, direct grants, and outstanding invitations. Use `playbooks_resource_members` and `playbooks_resource_invitations` with the owning Workspace, resource ID, and matching plural kind. A private resource may have direct collaborators. A Workspace-visible resource can also be accessible through membership.
+Use `playbooks_workspace_members` for membership and `playbooks_workspace_invitations` for pending invitations. Follow pagination before reporting a complete inventory. For access to one Chat or Project, inspect that resource’s visibility, direct grants, and outstanding invitations. Use `playbooks_resource_members` and `playbooks_resource_invitations` with the owning Workspace, resource ID, and matching plural kind. A private resource may have direct collaborators. A Workspace-visible resource can also be accessible through membership.
 
 For a membership lifecycle change, read `playbooks_workspace_member_governance` first. Explain the effect on owned resources and any blockers. Use the selected action’s required revision, recipient or typed name as applicable. If the revision changes, inspect governance again. Verify the resulting membership state and disposition of owned resources.
 

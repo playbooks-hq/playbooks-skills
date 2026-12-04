@@ -3,7 +3,7 @@ name: playbooks-chats
 description: Find, create, and continue Playbooks Chats from an editor. Use to review a conversation, inspect supplied Sources or working files, submit a message to the Chat Operator, or follow a specific run to its result. Use for spending questions and publishing this resource to the Marketplace.
 ---
 
-A Chat owns one conversation and a working File system. Use an Agent for a reusable programmable worker or a Project for software with a working preview. Chat operations use the optional `workspace` toolset. Inspect enabled schemas with `playbooks_help` and retain the needed default groups when enabling it.
+A Chat owns one conversation and a working File system. Use a Project for software with a working preview. Delegate bounded tasks to conversation-owned Workers. Chat operations use the optional `workspace` toolset. Inspect enabled schemas with `playbooks_help` and retain the needed default groups when enabling it.
 
 If Playbooks MCP is unavailable, install the CLI with `npm install --global @playbooks/cli@^1.1.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
 
