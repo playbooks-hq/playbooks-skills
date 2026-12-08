@@ -5,13 +5,15 @@ description: Inspect and operate a Playbooks production Site. Use to find what i
 
 A Site is a production destination with its own releases, configuration, visitor access, and data. A Project can have a working preview and multiple connected Sites. Identify the intended Site before interpreting “ship it” or “roll it back.”
 
-If Playbooks MCP is unavailable, install the CLI with `npm install --global @playbooks/cli@^1.1.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). Reconnect the editor and check `playbooks_help`.
+If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@2.0.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). Reconnect the editor and check `playbooks_help`.
 
 ## Find what is live
 
 Resolve the Workspace with `playbooks_workspace_list` and pass its returned `uuid` as `workspace`. Use `playbooks_sites` to list authorized Sites independently of Project access. An empty list means the caller can see no Sites in that Workspace. Workspace membership or access to a source Project alone does not establish a Site grant. For a known Site, resolve its owning Workspace and ask the owner for Viewer access if needed. When starting with a known Project, `playbooks_project_sites` lists its authorized Site connections. Resolve ambiguous destinations with the developer. Use the Site UUID with `playbooks_site` to inspect health, source, current release, and management capabilities. These tools use the default `core` toolset. Check exact inputs with `playbooks_help`.
 
 Inspect provenance and status with `playbooks_site_release` using the selected release UUID. For a production issue, scope `playbooks_site_logs` to the affected release and time window. Use `playbooks_site_analytics` for traffic, response statuses, and latency. Report the observed release, time range, and relevant evidence. A preview image alone cannot confirm production health.
+
+For a managed Agent on a runtime Site, enable the `workspace` toolset alongside the existing groups. Use `playbooks_site_agent_settings_list` with `workspace` and `site` to find Agents from the active release. For an exact Agent, add its `agent` UUID to `playbooks_site_agent_settings` to inspect production availability and bindings. Review and confirm Site settings changes with the current revision. Edit the definition in the source Project, then release the reviewed revision to the intended Site.
 
 ## Review and deploy a revision
 

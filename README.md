@@ -6,7 +6,7 @@ Use Playbooks from an MCP-enabled editor. Install the skill for your task or ins
 | --- | --- |
 | `playbooks` | Connect to Playbooks and find authorized Workspaces and resources. |
 | `playbooks-workspaces` | Manage membership and sharing, inspect Workspace settings and connections, and review usage and budget. |
-| `playbooks-chats` | Review Chat history, work with supplied files, and follow Operator requests to their results. |
+| `playbooks-chats` | Review Chat history and files, follow Operator runs, and inspect conversation Workers. |
 | `playbooks-agents` | Author managed Agents in Projects, inspect Site releases, and integrate authenticated applications. |
 | `playbooks-projects` | Inspect a Project and work with its Operator. |
 | `playbooks-sites` | Inspect production Sites, review and deploy revisions, and recover retained releases. |
@@ -14,7 +14,7 @@ Use Playbooks from an MCP-enabled editor. Install the skill for your task or ins
 | `playbooks-extensions` | Discover Files, Designs, Skills, Connectors and MCP servers and verify resource assignments. |
 | `playbooks-artifacts` | Locate, prepare, and export exact saved Artifact checkpoints. |
 
-Marketplace replaces the previous `playbooks-templates` install. Install `playbooks-marketplace` for discovery and remix, and use the source resource’s skill for publication.
+Use `playbooks-marketplace` for template discovery and remix. Use the source resource’s skill to prepare a template for publication.
 
 Each specialist includes the connection and resource guidance it needs to work on its own.
 
@@ -23,21 +23,23 @@ Each specialist includes the connection and resource guidance it needs to work o
 Use Node.js 22.20 or newer. Install the Playbooks CLI, sign in, and register MCP for your editor.
 
 ```sh
-npm install --global @playbooks/cli@^1.1.0
+npm install --global @playbooks/cli@2.0.0
 playbooks login
 playbooks status
 playbooks mcp install codex
 ```
 
-Complete browser sign-in and return to the terminal. For Claude Code, use `playbooks mcp install claude`.
+Complete browser sign-in and return to the terminal. For Claude Code, use `playbooks mcp install claude`. Registration selects the MCP version that matches the CLI.
 
-To use Artifact tools in Codex, set the `args` line in the existing `[mcp_servers.playbooks]` section of `~/.codex/config.toml` to:
+Each skill explains which MCP toolsets to enable. Use Chat and Project tools for authoring, scoped managed Agent tools for builder conversations and Site settings, and Worker tools for conversation-owned tasks.
+
+For Chat and Project tools in Codex, set the `args` line in the existing `[mcp_servers.playbooks]` section of `~/.codex/config.toml`:
 
 ```toml
-args = ["-y", "@playbooks/mcp@^1.1.0", "--toolsets", "core,operator,discovery,workspace,project"]
+args = ["-y", "@playbooks/mcp@2.0.0", "--toolsets", "core,operator,discovery,workspace,project"]
 ```
 
-Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Chat Artifacts. Project Artifacts require `project`.
+Reconnect Codex and use `playbooks_help` to inspect the available tools. The `workspace` group includes Chat Artifacts, Workers, and Site Agent tools. The `project` group includes Project Artifacts and Project Agent tools. Add `templates` for template preparation, publication, and remix. An explicit `--toolsets` replaces the defaults, so keep the groups you still need.
 
 Run one of the following commands from the project where you want the skills installed. Replace `playbooks-artifacts` with any name in the table, or use `--agent claude-code` for Claude Code.
 
