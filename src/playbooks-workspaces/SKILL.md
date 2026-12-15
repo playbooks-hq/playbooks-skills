@@ -5,7 +5,7 @@ description: Manage a Playbooks Workspace from an editor. Use for membership and
 
 Resolve the target with `playbooks_workspace_list` and pass the selected record’s `uuid` as `workspace`. Ask which Workspace the developer means when names are ambiguous. Someone with direct access to a single resource can find their accepted grants through `playbooks_shared_resources`, including the owning Workspace.
 
-If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@2.0.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
+If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@latest`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
 
 Use `playbooks_help` to inspect the connected server’s toolsets and input schemas. Discovery works with `core`; the administrative operations below require the optional `workspace` group. When enabling it, retain the other groups the developer needs and reconnect. A read-only connection is sufficient for inspection.
 
@@ -37,7 +37,7 @@ See [Billing](https://www.playbooks.ai/docs/billing/overview), [Usage](https://w
 
 For Enterprise questions, establish the selected Workspace, entitlement and administrator capability. Inspect `playbooks_workspace_resource-retention` through the exact tool name returned by `playbooks_help`. Read the current policy before an authorized retention update and verify it afterward. Use Workspace settings in the app for MFA, SSO, zero data retention, Marketplace policy and audit history when the corresponding control is absent from the connected tools. Report only policies actually observed.
 
-Publish a portable Workspace package from Workspace Settings → Marketplace. Review the included resources and their relationships, governance and setup with the owner. Check Workspace publication policy and redistribution rights. Publish after the owner approves the reviewed package, then verify the listing visibility and published version in the app. For saved Marketplace items, open Library in the selected Workspace to manage bookmarks and Collection membership. Confirm the intended Workspace before changing its curation.
+Publish a portable Workspace package from Workspace Settings → Marketplace. Review the included resources and their relationships, governance and setup with the owner. Check Workspace publication policy and redistribution rights. The signed-in owner must personally confirm the exact reviewed package and terms in the Studio. Then verify the listing visibility and published version. For saved Marketplace items, open Library in the selected Workspace to manage bookmarks and Collection membership. Confirm the intended Workspace before changing its curation.
 
 ## Worked request
 

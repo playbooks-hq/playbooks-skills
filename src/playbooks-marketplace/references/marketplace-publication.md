@@ -1,7 +1,11 @@
-# Publish from the source
+# Review a package for publication
 
-Resolve the owning Workspace, source type, and exact source ID. For Chats and Projects, use the `templates` toolset and read the matching source draft first. Create one only for an authorized authoring request. Discover owned listings with `playbooks_workspace_templates` and inspect the selected listing with `playbooks_workspace_template` in that Workspace. Developer keys use `marketplace.listings.read` for owned listing reads and `marketplace.listings.manage` for source review and listing edits. Source draft operations also require `chats.read` or `projects.read` for the corresponding source type, plus source management authority and applicable Project scope.
+Resolve the owning Workspace, publisher, selected output and exact revision. Check redistribution rights and Workspace policy. Review dependencies, exclusions, sample data, visibility, required connections and recipient setup.
 
-Read `playbooks_workspace_template_source` and summarize the package, exclusions, client-specific material, and recipient setup. Review visibility, listing details, and revision with the publisher. Save requested listing edits with `playbooks_workspace_template_update`. Publication adds `marketplace.listings.publish` to `marketplace.listings.manage`. With explicit approval for the reviewed package, use `playbooks_workspace_template_publish` with confirmation. On a revision conflict, inspect the changed source before proceeding. Verify the version using the owned-listing tool `playbooks_workspace_template_versions` and read back visibility. Report the listing ID, published version, and visibility.
+- An Artifact needs a ready checkpoint with supported editable Sheets or Custom collection source.
+- A Site needs an eligible successful static release from a Chat and its retained HTML and CSS.
+- A Workspace Owner selects eligible outputs they own and portable configuration.
 
-For a Workspace template, the signed-in Workspace Owner uses Workspace Settings → Marketplace. Review included resources, setup requirements, and redistribution authority, then verify the resulting listing and version after publication. Workspace policy and source permissions apply.
+Keep conversations, secrets, private inputs, live resources and account bindings out of the package. The signed-in publisher must inspect and confirm the exact package and terms in the Studio. A changed package needs fresh review.
+
+After publication inspect the listing and version in the Studio or use `playbooks_workspace_template` and `playbooks_workspace_template_versions` when available. Report the verified listing, version and visibility, or explain the outstanding human decision.

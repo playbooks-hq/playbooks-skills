@@ -1,11 +1,11 @@
 ---
 name: playbooks-chats
-description: Find, create, and continue Playbooks Chats from an editor. Use to review a conversation, inspect supplied Sources or working files, submit a message to the Chat Operator, or follow a specific run to its result. Use for spending questions and publishing this resource to the Marketplace.
+description: Find, create, and continue Playbooks Chats from an editor. Use to review a conversation, inspect supplied Sources or working files, submit a message to the Chat Operator, or follow a specific run to its result. Use for spending questions and identifying eligible reusable outputs.
 ---
 
 A Chat owns one conversation and a working File system. Use a Project for software with a working preview. The `workspace` toolset includes Chat and Worker operations.
 
-If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@2.0.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
+If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@latest`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,workspace` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
 
 ## Find the conversation
 
@@ -23,7 +23,9 @@ For bounded delegation, ask the Chat Operator to assign a Worker in this convers
 
 ## Work with files and retained results
 
-A Source is supplied input. Inspect the relevant Chat Source and its version before copying anything. A requested copy into the Chat File system needs the reviewed destination path and revision. Use `playbooks_workspace_chat_file-system_get` to read the tree and its revision. For an authorized replacement, pass that revision and the complete file list to `playbooks_workspace_chat_file-system_replace`, preserving existing files the user wants to keep. Read back the saved revision. A retained HTML experience has an Artifact ID and checkpoints; identify the exact checkpoint for a historical export. Use `playbooks_help` to discover the Chat Source and Artifact tools on the current connection.
+A Source is supplied input. Check the exact version and destination revision before copying it. A retained Artifact has its own identity and checkpoints.
+
+For finished content, use `playbooks_content_list` and `playbooks_content_read` to inspect the relevant working files. With authorization, send the exact tree revision and changes to `playbooks_content_apply`. Re-read the saved revision and use `playbooks_content_preview` for a static preview. A conflict requires fresh review. If targeted editing is unavailable, use the Studio. Never replace the entire tree as a shortcut or start an Operator solely to save an edit.
 
 ## Archive or delete a Chat
 
@@ -35,9 +37,9 @@ Chat schedules are private to their creator in the Workspace. Each occurrence st
 
 Use Chat Settings → Usage for attributable consumption. Check the owning Workspace budget for its ceiling. Report a Chat-specific figure only when the source identifies the Chat. For creator proceeds, inspect this Chat’s Settings → Ledger in the app. For Workspace-wide credit movements, invoices, settlements or transfers, resolve the owning Workspace and use its corresponding financial tools. Attribute a transaction to this Chat only when its record supports the link.
 
-## Publish a Marketplace Template
+## Marketplace requests
 
-Enable the `templates` toolset alongside the existing groups and reconnect before inspecting the draft. Use `playbooks_workspace_chat_template_draft` for the selected Chat; `playbooks_workspace_chat_template_create` creates or returns its draft. Review working file paths and checksums plus eligible retained Artifact editing assets. To verify contents, read the authorized source Chat’s File system and match bytes to inventory checksums. Read `playbooks_workspace_template_source` for included material, exclusions, and recipient setup. Review listing details, visibility, and revision with the publisher. Use `playbooks_workspace_template_update` for requested edits. With explicit approval, publish the reviewed package with `playbooks_workspace_template_publish` and confirmation. On a revision conflict, read the draft again. Verify the published version with `playbooks_workspace_template_versions` and visibility with `playbooks_workspace_template`.
+Identify the eligible output. The signed-in publisher reviews the exact Artifact, static Chat-backed Site or Workspace package, redistribution rights and terms in the Studio. Do not offer a whole Chat or Project as a template. Confirm publication only after inspecting the resulting version.
 
 ## Worked request
 

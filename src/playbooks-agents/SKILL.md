@@ -5,7 +5,7 @@ description: Author a Playbooks Project Agent, inspect or test the version relea
 
 ## Find the environment
 
-For initial setup, use Node.js 22.20 or newer, run `npm install --global @playbooks/cli@2.0.0`, run `playbooks login`, and register MCP with `playbooks mcp install codex` (or `claude`, `cursor`, or `vscode`). Retain `core,operator,discovery,project,workspace` in `--toolsets`. Reconnect and inspect `playbooks_help`.
+For initial setup, use Node.js 22.20 or newer, run `npm install --global @playbooks/cli@latest`, run `playbooks login`, and register MCP with `playbooks mcp install codex` (or `claude`, `cursor`, or `vscode`). Retain `core,operator,discovery,project,workspace` in `--toolsets`. Reconnect and inspect `playbooks_help`.
 
 Resolve the owning Workspace and Project before editing. Use `playbooks_project_agents` to find the draft and `playbooks_project_agent` to inspect it. Review instructions, model, selected resources, and connection requirements before saving. The draft works in the source Project. A Site uses the Agent definition in its active release.
 
@@ -29,4 +29,4 @@ Verify the user's authority over the domain record before granting a connection 
 
 ## Review operation and release evidence
 
-Verify each Site's active release and connection settings independently. Check the status, admitted revision and environment, payer, and usage in the execution receipt. Inspect the exact saved result. Use the current run controls for retry, continue or cancel when allowed. A Project template can carry a portable Agent definition and its connection requirements; set up the copied environment's accounts before release.
+Verify each Site's active release and connection settings independently. Check the status, admitted revision and environment, payer, and usage in the execution receipt. Inspect the exact saved result. Use the current run controls for retry, continue or cancel when allowed. Keep Agent definitions and runtime credentials outside Marketplace packages.

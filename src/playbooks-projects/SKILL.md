@@ -1,11 +1,11 @@
 ---
 name: playbooks-projects
-description: Inspect or develop a Playbooks Project from an editor. Use for listing Projects, reviewing source or configuration, submitting Project Operator work, and following runs to a working preview. Use for spending questions and publishing this resource to the Marketplace.
+description: Inspect or develop a Playbooks Project from an editor. Use for listing Projects, reviewing source or configuration, submitting Project Operator work, and following runs to a working preview. Use for spending questions and identifying eligible reusable outputs.
 ---
 
-A Project owns the source and working preview. Release a reviewed revision to a Site for production. Share access to collaborate on the same Project or publish a Template for independent reuse.
+A Project owns the source and working preview. Release a reviewed revision to a Site for production. Share access to collaborate on the same Project.
 
-If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@2.0.0`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,project` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
+If Playbooks MCP is unavailable, use Node.js 22.20 or newer and install the CLI with `npm install --global @playbooks/cli@latest`, sign in with `playbooks login`, and run `playbooks mcp install codex` (use `claude`, `cursor`, or `vscode` for those editors). For this skill, include `core,operator,discovery,project` in the MCP server’s `--toolsets` argument alongside any other enabled groups. Reconnect the editor and check `playbooks_help`.
 
 1. Resolve the Workspace with `playbooks_workspace_list`. Pass its returned `uuid` as `workspace` to `playbooks_projects`. Match the requested Project and carry the Workspace UUID and Project identifier into subsequent operations.
 2. Inspect Project Git source with `playbooks_project_source`. For a supplied Source, pass the owning conversation, source, and version to `playbooks_project_source_get`. Use `playbooks_help` to check the enabled tool and its inputs.
@@ -19,6 +19,6 @@ For a bounded assignment, ask the Project Operator to delegate within the intend
 
 Use `playbooks_project_usage` and `playbooks_project_budget` for the selected Project. Report period, units, scope and observed limit. Before a requested change, show the current and proposed values. Use `playbooks_project_budget_update` with confirmation and the authorized fields, then reread the limit. Workspace limits still apply. For creator proceeds, inspect this Project’s Settings → Ledger in the app. For Workspace-wide credit movements, invoices, settlements or transfers, resolve the owning Workspace and use its corresponding financial tools. Attribute a transaction to this Project only when its record supports the link.
 
-## Publish a Marketplace Template
+## Marketplace requests
 
-Enable the `templates` toolset alongside the existing groups and reconnect before inspecting the draft. Use `playbooks_workspace_project_template_draft` for the selected Project; `playbooks_workspace_project_template_create` creates or returns its draft. Review the saved default branch, portable source and included assigned or local resources. A request to publish a Marketplace starter uses the Template flow; a request to serve the application uses a Site release. Read `playbooks_workspace_template_source` for included material, exclusions, and recipient setup. Review listing details, visibility, and revision with the publisher. Use `playbooks_workspace_template_update` for requested edits. With explicit approval, publish the reviewed package with `playbooks_workspace_template_publish` and confirmation. On a revision conflict, read the draft again. Verify the published version with `playbooks_workspace_template_versions` and visibility with `playbooks_workspace_template`.
+Identify the eligible output. The signed-in publisher reviews the exact Artifact, static Chat-backed Site or Workspace package, redistribution rights and terms in the Studio. Do not offer a whole Chat or Project as a template. Confirm publication only after inspecting the resulting version.
