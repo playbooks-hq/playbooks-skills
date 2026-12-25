@@ -51,7 +51,7 @@ Try “Show my authorized Playbooks Workspaces, then list the Projects in the on
 
 Edit `src/<skill-name>/SKILL.md` directly. Each directory is a complete installable skill. Keep any supporting files it uses under that directory. To check a local install, run the install command from a separate project and replace `playbooks-hq/playbooks-skills` with the checkout's absolute path.
 
-Base Scaffold supplies the Git workflow. With an origin and existing dev and main branches, `npm run commit -- "Message"` commits and pushes dev. From a clean tree, `npm run deploy` merges dev into main, pushes main, and returns to dev.
+Stage the intended changes and run `npm run commit -- "Message"` to commit locally. With the adjacent `playbooks-scripts` checkout, `npm run sync` pushes and verifies `dev`. Both `npm run deploy` and `npm run rollout` sync and fast-forward `main` for Git publication only.
 
 ## License
 

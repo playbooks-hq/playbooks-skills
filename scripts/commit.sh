@@ -1,18 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
-
-[[ $# -eq 1 && -n "${1//[[:space:]]/}" ]] || fail 'Usage: npm run commit -- "Commit message"'
-require_repository
-require_branch dev
-
-git checkout dev
-git status --short
-git add --all
-if git diff --cached --quiet; then
-  printf '%s\n' "No changes to commit; pushing existing dev commits."
-else
-  git commit -m "$1"
+cd -P "$(dirname "${BASH_SOURCE[0]}")/.."
+[[ "$(git rev-parse --show-toplevel)" == "$PWD" ]] || { echo "Expected the project repository root." >&2; exit 1; }
+if [[ $# != 1 || -z "${1//[[:space:]]/}" ]]; then
+  echo 'Usage: npm run commit -- "Commit message"' >&2
+  exit 2
 fi
-git push -u origin dev
-printf '%s\n' "Commit finished."
+git symbolic-ref --quiet HEAD >/dev/null || { echo 'Check out a branch first.' >&2; exit 1; }
+git commit -m "$1"

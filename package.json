@@ -6,6 +6,8 @@
   "description": "Portable developer skills for Playbooks.",
   "scripts": {
     "commit": "bash scripts/commit.sh",
-    "deploy": "bash scripts/deploy.sh"
+    "sync": "node ../playbooks-scripts/src/delivery.mjs skills sync",
+    "deploy": "bash scripts/deploy.sh",
+    "rollout": "node ../playbooks-scripts/src/delivery.mjs skills rollout"
   }
 }
